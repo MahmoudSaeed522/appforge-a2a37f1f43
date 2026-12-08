@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجر</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;background:#0b0f14;color:#e6edf3;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:12px}
+.app{width:100%;max-width:400px;min-height:640px;background:#11161d;border:1px solid #232b36;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.bar{display:flex;justify-content:space-between;padding:8px 16px 2px;font-size:10px;color:#8b949e}
+.head{padding:12px 16px 14px;background:linear-gradient(135deg,rgba(47,129,247,.22),rgba(13,17,23,.9));border-bottom:1px solid #232b36}
+.head h1{margin:0;font-size:18px;font-weight:700}
+.head p{margin:4px 0 0;font-size:11px;color:#8b949e}
+.view{flex:1;padding:14px;overflow-y:auto;display:none}
+.view.on{display:block}
+h2{margin:0 0 10px;font-size:15px}
+p{font-size:12.5px;line-height:1.85;color:#a9b4c0;margin:0 0 10px}
+ul{margin:0 0 10px;padding-inline-start:18px;font-size:12.5px;line-height:1.9;color:#a9b4c0}
+.card{background:#161d26;border:1px solid #232b36;border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border:0;border-radius:12px;background:#2f81f7;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-outline{background:transparent;border:1px solid #30363d;color:#e6edf3}
+.chip{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(47,129,247,.16);color:#7cb0ff;font-size:10.5px}
+.badge{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(35,134,54,.18);color:#56d364}
+.muted{color:#8b949e;font-size:10.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#161d26;border:1px solid #232b36;border-radius:14px;padding:12px}
+.stat b{display:block;font-size:21px;font-weight:700}
+.input{width:100%;padding:12px;border-radius:12px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:12.5px;font-family:inherit}
+.list-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #232b36;font-size:12.5px}
+.list-item:last-child{border:0}
+.thumb{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2f81f7,#1f6feb);display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+nav{display:flex;border-top:1px solid #232b36;background:#0d1117;padding:6px}
+nav button{flex:1;background:none;border:0;color:#8b949e;font-size:9.5px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
+nav button .ic{font-size:15px}
+nav button.on{color:#2f81f7}</style></head><body><div class="app"><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="head"><h1>متجر</h1><p>تجربة تسوق إلكترونية متكاملة</p></div><section class="view on" data-v="0">row{card{h3 "مرحباً بكم في متجرنا";p "اكتشف أحدث العروض"}card{h3 "منتجات مميزة";p "منتج أ - 49 ر.س";p "منتج ب - 59 ر.س";p "منتج ج - 39 ر.س"}}btn onclick=\"nav(1)\" "عرض جميع المنتجات" btn</section><section class="view " data-v="1">input placeholder=\"ابحث عن منتجات...\" btn-outline onclick=\"nav(2)\" "العروض" btn-outline grid{card{h4 "هاتف";p "السعر: 199 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "حاسوب محمول";p "السعر: 899 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "سماعات";p "السعر: 149 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "كاميرا";p "السعر: 499 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}}</section><section class="view " data-v="2">row{card{h4 "خصم 20% على الهواتف";p "سعر خاص: 39 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "خصم 15% على الكاميرات";p "سعر خاص: 424 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}}btn onclick=\"nav(3)\" "عرض كل العروض" btn</section><section class="view " data-v="3">list-item{span "هاتف - السعر: 199 ر.س"}list-item{span "سماعات - السعر: 199 ر.س"}stat "الإجمالي: 398 ر.س" btn onclick=\"nav(4)\" "متابعة إلى الدفع" btn</section><section class="view " data-v="4">input placeholder=\"الاسم\" input placeholder=\"العنوان\" input placeholder=\"رقم البطاقة\" btn onclick=\"alert('تم الدفع')\" "إتمام الدفع" btn</section><nav><button data-i="0" class="on" onclick="nav(0)"><span class="ic">🏠</span>الرئيسية</button><button data-i="1" class="" onclick="nav(1)"><span class="ic">➕</span>المنتجات</button><button data-i="2" class="" onclick="nav(2)"><span class="ic">📊</span>العروض</button><button data-i="3" class="" onclick="nav(3)"><span class="ic">⚙️</span>السلة</button><button data-i="4" class="" onclick="nav(4)"><span class="ic">🔔</span>إتمام الشراء</button></nav></div><script>
+window.nav=function(i){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.dataset.v===String(i))});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.i===String(i))});activate(document.querySelector('.view.on'))};
+function activate(view){if(!view)return;view.querySelectorAll('script').forEach(function(old){var s=document.createElement('script');s.textContent=old.textContent;old.replaceWith(s)})}
+activate(document.querySelector('.view.on'));
+</script></body></html>
