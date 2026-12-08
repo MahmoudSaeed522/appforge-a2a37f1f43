@@ -29,6 +29,46 @@ fun Screen1() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column{Text(\"مرحباً بكم في متجرنا\",style=MaterialTheme.typography.titleLarge);Spacer(Modifier.height(8.dp));LazyRow{items(listOf(\"منتج أ\",\"منتج ب\",\"منتج ج\")){product->Card(Modifier.padding(8.dp)){Column{Text(product,style=MaterialTheme.typography.bodyLarge);Text(\"السعر: 49 ر.س\",style=MaterialTheme.typography.bodyMedium);Button(onClick={}){Text(\"إضافة\")}}}}};Button(onClick={}){Text(\"عرض جميع المنتجات\")}}
+        val search = remember { mutableStateOf("") }
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Text("مرحباً بك في متجر", style = MaterialTheme.typography.headlineMedium)
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(value = search.value, onValueChange = { search.value = it }, label = { Text("ابحث عن منتج...") }, modifier = Modifier.fillMaxWidth())
+            }
+            item {
+                Text("العروض المميزة", style = MaterialTheme.typography.titleLarge)
+            }
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(listOf("خصم 50%", "شحن مجاني", "هدايا فورية")) { offer ->
+                        Card(modifier = Modifier.width(160.dp)) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(offer, style = MaterialTheme.typography.titleMedium)
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text("سارع بالطلب الآن", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+            }
+            item {
+                Text("المنتجات المتاحة", style = MaterialTheme.typography.titleLarge)
+            }
+            items(listOf("ساعة ذكية متطورة - 299 ر.س", "سماعات لاسلكية - 199 ر.س", "حقيبة ظهر ذكية - 149 ر.س")) { product ->
+                ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(product, style = MaterialTheme.typography.bodyLarge)
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text("متوفر في المخزون", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        }
+                        Button(onClick = {}) {
+                            Text("أضف للسلة")
+                        }
+                    }
+                }
+            }
+        }
     }
 }

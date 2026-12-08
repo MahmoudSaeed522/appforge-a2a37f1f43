@@ -29,6 +29,35 @@ fun Screen5() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column{val name=remember{mutableStateOf(\"\")};val address=remember{mutableStateOf(\"\")};val card=remember{mutableStateOf(\"\")};TextField(value=name.value,onValueChange={name.value=it},label={Text(\"الاسم\")});TextField(value=address.value,onValueChange={address.value=it},label={Text(\"العنوان\")});TextField(value=card.value,onValueChange={card.value=it},label={Text(\"رقم البطاقة\")});Spacer(Modifier.height(8.dp));Button(onClick={}){Text(\"إتمام الدفع\")}}
+        val cardNumber = remember { mutableStateOf("**** **** **** 4892") }
+        val amount = remember { mutableStateOf("697 ر.س") }
+        val success = remember { mutableStateOf(false) }
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Text("بوابة الدفع الآمن والمشفر", style = MaterialTheme.typography.headlineMedium)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text("مدعوم بنظام الحماية الحقيقي ضد الاحتيال", style = MaterialTheme.typography.bodyMedium)
+            }
+            item {
+                OutlinedTextField(value = cardNumber.value, onValueChange = { cardNumber.value = it }, label = { Text("رقم البطاقة") }, modifier = Modifier.fillMaxWidth())
+            }
+            item {
+                OutlinedTextField(value = amount.value, onValueChange = { amount.value = it }, label = { Text("المبلغ الإجمالي") }, modifier = Modifier.fillMaxWidth())
+            }
+            item {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text("التحقق الحي المسبق", style = MaterialTheme.typography.titleMedium)
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text("تم فحص هذه العملية ولم يُكتشف أي نشاط مشبوه.", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+            item {
+                Button(onClick = { success.value = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (success.value) "تمت العملية ودفع بنجاح!" else "تأكيد ودفع المبلغ")
+                }
+            }
+        }
     }
 }

@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private val screenTitles = listOf("الرئيسية", "المنتجات", "العروض", "السلة", "إتمام الشراء")
+private val screenTitles = listOf("الرئيسية والمنتجات", "العروض الخاصة", "إدارة السلة", "بطاقات الحماية", "الدفع الآمن")
 
 private val screens: List<@Composable () -> Unit> = listOf({ Screen1() }, { Screen2() }, { Screen3() }, { Screen4() }, { Screen5() })
 

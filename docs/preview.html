@@ -29,7 +29,170 @@ ul{margin:0 0 10px;padding-inline-start:18px;font-size:12.5px;line-height:1.9;co
 nav{display:flex;border-top:1px solid #232b36;background:#0d1117;padding:6px}
 nav button{flex:1;background:none;border:0;color:#8b949e;font-size:9.5px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
 nav button .ic{font-size:15px}
-nav button.on{color:#2f81f7}</style></head><body><div class="app"><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="head"><h1>متجر</h1><p>تجربة تسوق إلكترونية متكاملة</p></div><section class="view on" data-v="0">row{card{h3 "مرحباً بكم في متجرنا";p "اكتشف أحدث العروض"}card{h3 "منتجات مميزة";p "منتج أ - 49 ر.س";p "منتج ب - 59 ر.س";p "منتج ج - 39 ر.س"}}btn onclick=\"nav(1)\" "عرض جميع المنتجات" btn</section><section class="view " data-v="1">input placeholder=\"ابحث عن منتجات...\" btn-outline onclick=\"nav(2)\" "العروض" btn-outline grid{card{h4 "هاتف";p "السعر: 199 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "حاسوب محمول";p "السعر: 899 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "سماعات";p "السعر: 149 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "كاميرا";p "السعر: 499 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}}</section><section class="view " data-v="2">row{card{h4 "خصم 20% على الهواتف";p "سعر خاص: 39 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}card{h4 "خصم 15% على الكاميرات";p "سعر خاص: 424 ر.س";btn onclick=\"nav(3)\" "إضافة إلى السلة" btn}}btn onclick=\"nav(3)\" "عرض كل العروض" btn</section><section class="view " data-v="3">list-item{span "هاتف - السعر: 199 ر.س"}list-item{span "سماعات - السعر: 199 ر.س"}stat "الإجمالي: 398 ر.س" btn onclick=\"nav(4)\" "متابعة إلى الدفع" btn</section><section class="view " data-v="4">input placeholder=\"الاسم\" input placeholder=\"العنوان\" input placeholder=\"رقم البطاقة\" btn onclick=\"alert('تم الدفع')\" "إتمام الدفع" btn</section><nav><button data-i="0" class="on" onclick="nav(0)"><span class="ic">🏠</span>الرئيسية</button><button data-i="1" class="" onclick="nav(1)"><span class="ic">➕</span>المنتجات</button><button data-i="2" class="" onclick="nav(2)"><span class="ic">📊</span>العروض</button><button data-i="3" class="" onclick="nav(3)"><span class="ic">⚙️</span>السلة</button><button data-i="4" class="" onclick="nav(4)"><span class="ic">🔔</span>إتمام الشراء</button></nav></div><script>
+nav button.on{color:#2f81f7}</style></head><body><div class="app"><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="head"><h1>متجر</h1><p>منصة تسوق متطورة وعصرية مع حماية ذكية ضد عمليات الاحتيال</p></div><section class="view on" data-v="0"><div class="col gap-16">
+  <div class="row between">
+    <div>
+      <h3>مرحباً بك في متجر</h3>
+      <span class="muted">تسوّق بأمان وابتكار</span>
+    </div>
+    <span class="badge">نشط</span>
+  </div>
+  <div class="input">
+    <input type="text" placeholder="ابحث عن منتج أو عرض..." />
+  </div>
+  <h4>العروض الخاصة</h4>
+  <div class="grid">
+    <div class="card">
+      <h5>خصم 50%</h5>
+      <p class="muted">على جميع الإلكترونيات لفترة محدودة</p>
+      <button class="btn" onclick="nav(1)">عرض العروض</button>
+    </div>
+    <div class="card">
+      <h5>شحن مجاني</h5>
+      <p class="muted">للطلبات التي تتجاوز 200 ريال</p>
+      <button class="btn-outline" onclick="nav(2)">سلة الشراء</button>
+    </div>
+  </div>
+  <h4>المنتجات الأكثر مبيعاً</h4>
+  <div class="list-item">
+    <div class="thumb">📦</div>
+    <div class="col">
+      <strong>ساعة ذكية برو</strong>
+      <span class="muted">299 ر.س - ضمان سنتين</span>
+    </div>
+    <button class="btn" onclick="nav(2)">شراء</button>
+  </div>
+  <div class="list-item">
+    <div class="thumb">🎧</div>
+    <div class="col">
+      <strong>سماعات لاسلكية</strong>
+      <span class="muted">199 ر.س - عازل للضوضاء</span>
+    </div>
+    <button class="btn" onclick="nav(2)">شراء</button>
+  </div>
+</div></section><section class="view " data-v="1"><div class="col gap-16">
+  <h3>العروض الخاصة والحصرية</h3>
+  <p class="muted">استفد من أقوى التخفيضات اليومية المحدثة باستمرار</p>
+  <div class="card">
+    <div class="row between">
+      <strong>عصري وصاعق: تخفيضات الإلكترونيات</strong>
+      <span class="badge">خصم 40%</span>
+    </div>
+    <p class="muted">ينتهي العرض بعد 4 ساعات و 20 دقيقة</p>
+    <button class="btn" onclick="nav(0)">تسوق العرض الآن</button>
+  </div>
+  <div class="card">
+    <div class="row between">
+      <strong>حزمة الحماية الشاملة</strong>
+      <span class="badge">توفير 150 ر.س</span>
+    </div>
+    <p class="muted">تتضمن ساعة ذكية + حماية ضد عمليات الاحتيال</p>
+    <button class="btn-outline" onclick="nav(3)">فحص البطاقات</button>
+  </div>
+</div></section><section class="view " data-v="2"><div class="col gap-16">
+  <h3>سلة المشتريات</h3>
+  <div class="list-item">
+    <div class="thumb">⌚</div>
+    <div class="col">
+      <strong>ساعة ذكية متطورة</strong>
+      <span class="muted">الكمية: 1 | 299 ر.س</span>
+    </div>
+    <span class="chip">حذف</span>
+  </div>
+  <div class="list-item">
+    <div class="thumb">🎧</div>
+    <div class="col">
+      <strong>سماعات لاسلكية</strong>
+      <span class="muted">الكمية: 2 | 398 ر.س</span>
+    </div>
+    <span class="chip">حذف</span>
+  </div>
+  <div class="card">
+    <div class="row between">
+      <span>المجموع الفرعي</span>
+      <strong>697 ر.س</strong>
+    </div>
+    <div class="row between">
+      <span>رسوم الشحن</span>
+      <strong>مجاني</strong>
+    </div>
+    <hr style="border:0;border-top:1px solid #ddd;margin:8px 0;" />
+    <div class="row between">
+      <strong>الإجمالي النهائي</strong>
+      <strong style="color:var(--primary);">697 ر.س</strong>
+    </div>
+    <button class="btn" onclick="nav(4)" style="margin-top:12px;width:100%;">الانتقال للدفع الآمن</button>
+  </div>
+</div></section><section class="view " data-v="3"><div class="col gap-16">
+  <div class="row between">
+    <div>
+      <h3>بطاقات الحماية الذكية</h3>
+      <span class="muted">منظومة ضد العمليات الاحتيالية الواقعية</span>
+    </div>
+    <span class="badge">مفعل</span>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h5>درع العمليات الوهمية</h5>
+      <p class="muted">يحلل نمط السلوك المالي ويحجب المعاملات المشبوهة تلقائياً.</p>
+      <button class="btn" onclick="alert('تم تحديث إعدادات الدرع بنجاح!')">تحديث الدرع</button>
+    </div>
+    <div class="card">
+      <h5>البطاقة الافتراضية المؤقتة</h5>
+      <p class="muted">بطاقة بـ رقم سري يتغير كل دقيقة لعمليات الدفع السريع الآمن.</p>
+      <button class="btn-outline" onclick="nav(4)">إصدار بطاقة</button>
+    </div>
+  </div>
+  <h4>السجل الحي للعمليات المراقبة</h4>
+  <div class="list-item">
+    <div class="thumb">🛡️</div>
+    <div class="col">
+      <strong>حظر محاولة احتيال وهمية</strong>
+      <span class="muted">المبلغ: 1,200 ر.س | منذ 3 دقائق</span>
+    </div>
+    <span class="badge">تم التصدي</span>
+  </div>
+  <div class="list-item">
+    <div class="thumb">✅</div>
+    <div class="col">
+      <strong>عملية شراء سليمة ومؤكدة</strong>
+      <span class="muted">المبلغ: 299 ر.س | منذ 25 دقيقة</span>
+    </div>
+    <span class="badge">ناجح</span>
+  </div>
+</div></section><section class="view " data-v="4"><div class="col gap-16">
+  <h3>بوابة الدفع الآمن</h3>
+  <p class="muted">جميع المعاملات مشفرة ومحمية ببروتوكول ضد الاحتيال الواقعي</p>
+  <div class="card">
+    <div class="row between">
+      <strong>إجمالي المبلغ المطلوب</strong>
+      <strong style="color:var(--primary); font-size: 1.2rem;">697 ر.س</strong>
+    </div>
+    <hr style="border:0;border-top:1px solid #ddd;margin:12px 0;" />
+    <div class="col gap-8">
+      <label class="muted">رقم بطاقة الدفع الذكية</label>
+      <div class="input">
+        <input type="text" value="4892 •••• •••• 9812" />
+      </div>
+      <div class="row between">
+        <div class="input">
+          <input type="text" value="12/26" />
+        </div>
+        <div class="input">
+          <input type="text" value="CVV 389" />
+        </div>
+      </div>
+    </div>
+    <button class="btn" onclick="alert('تم تأكيد الدفع بنجاح وإرسال الفاتورة!')" style="margin-top:16px; width:100%;">إتمام عملية الدفع بأمان</button>
+  </div>
+  <div class="list-item">
+    <div class="thumb">🔒</div>
+    <div class="col">
+      <strong>فحص الأمان الفوري نشط</strong>
+      <span class="muted">لا توجد أي محاولات احتيال مسجلة لهذه الجلسة</span>
+    </div>
+  </div>
+</div></section><nav><button data-i="0" class="on" onclick="nav(0)"><span class="ic">🏠</span>الرئيسية والمنتجات</button><button data-i="1" class="" onclick="nav(1)"><span class="ic">➕</span>العروض الخاصة</button><button data-i="2" class="" onclick="nav(2)"><span class="ic">📊</span>إدارة السلة</button><button data-i="3" class="" onclick="nav(3)"><span class="ic">⚙️</span>بطاقات الحماية</button><button data-i="4" class="" onclick="nav(4)"><span class="ic">🔔</span>الدفع الآمن</button></nav></div><script>
 window.nav=function(i){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.dataset.v===String(i))});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.i===String(i))});activate(document.querySelector('.view.on'))};
 function activate(view){if(!view)return;view.querySelectorAll('script').forEach(function(old){var s=document.createElement('script');s.textContent=old.textContent;old.replaceWith(s)})}
 activate(document.querySelector('.view.on'));

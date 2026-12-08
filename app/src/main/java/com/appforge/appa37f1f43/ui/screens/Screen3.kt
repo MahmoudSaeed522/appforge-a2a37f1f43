@@ -29,6 +29,28 @@ fun Screen3() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column{Text(\"عروض اليوم\",style=MaterialTheme.typography.titleLarge);Spacer(Modifier.height(8.dp));LazyRow{items(listOf(\"خصم 20% على الهواتف\",\"خصم 15% على الكاميرات\")){offer->ElevatedCard(Modifier.padding(8.dp)){Column{Text(offer,style=MaterialTheme.typography.bodyLarge);Button(onClick={}){Text(\"تفاصيل\")}}}}};Button(onClick={}){Text(\"عرض كل العروض\")}}
+        val checkedOut = remember { mutableStateOf(false) }
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Text("سلة المشتريات", style = MaterialTheme.typography.headlineMedium)
+            }
+            items(listOf("ساعة ذكية متطورة (x1) - 299 ر.س", "سماعات لاسلكية (x2) - 398 ر.س")) { item ->
+                OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(item, style = MaterialTheme.typography.bodyLarge)
+                        AssistChip(onClick = {}, label = { Text("حذف") })
+                    }
+                }
+            }
+            item {
+                Divider()
+                Spacer(modifier = Modifier.height(8.dp))
+                Text("المجموع الكلي: 697 ر.س", style = MaterialTheme.typography.titleLarge)
+                Spacer(modifier = Modifier.height(12.dp))
+                Button(onClick = { checkedOut.value = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (checkedOut.value) "تم الطلب بنجاح!" else "إتمام الشراء الآمن")
+                }
+            }
+        }
     }
 }

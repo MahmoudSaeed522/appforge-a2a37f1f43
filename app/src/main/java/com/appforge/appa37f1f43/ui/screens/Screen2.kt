@@ -29,6 +29,26 @@ fun Screen2() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column{val query=remember{mutableStateOf(\"\")};TextField(value=query.value,onValueChange={query.value=it},placeholder={Text(\"ابحث عن منتجات...\")});Spacer(Modifier.height(8.dp));LazyColumn{items(listOf(\"هاتف\",\"حاسوب محمول\",\"سماعات\",\"كاميرا\")){item->Card(Modifier.padding(8.dp)){Row{Column{Text(item,style=MaterialTheme.typography.bodyLarge);Text(\"السعر: 199 ر.س\",style=MaterialTheme.typography.bodyMedium)};Spacer(Modifier.weight(1f));Button(onClick={}){Text(\"إضافة\")}}}}}}
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Text("عروض اليوم الكبرى", style = MaterialTheme.typography.headlineMedium)
+            }
+            items(listOf("تخفيضات الأجهزة الذكية - خصم 40%", "عرض الحزمة المزدوجة - اشترِ 1 واحصل على 2", "تخفيضات نهاية الموسم - تبدأ من 49 ر.س")) { deal ->
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(deal, style = MaterialTheme.typography.titleMedium)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        LinearProgressIndicator(progress = 0.7f, modifier = Modifier.fillMaxWidth())
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("ينتهي خلال 5 ساعات", style = MaterialTheme.typography.bodySmall)
+                            OutlinedButton(onClick = {}) {
+                                Text("اغتنم العرض")
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
